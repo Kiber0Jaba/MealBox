@@ -1,0 +1,359 @@
+/* ---------- Базовые настройки (ваши) ---------- */
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: #fcfcfc;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #d35400;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.top-nav .logo { font-size: 1.8em; letter-spacing: 2px; }
+.top-nav .user-profile,
+.top-nav .notifications { font-size: 1.4em; cursor: pointer; }
+
+.bottom-nav {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 2px solid #eee;
+    background: white;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+}
+.nav-item {
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 5px 15px;
+    border-radius: 30px;
+}
+.nav-item.active {
+    color: #d35400;
+    background: #fff0e6;
+}
+
+#app-root {
+    flex: 1;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: #333;
+    border-left: 5px solid #d35400;
+    padding-left: 15px;
+}
+
+/* Карточки рецептов и меню (ваши) */
+.recipe-list, .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.recipe-card, .meal-card {
+    background: #fdf0e6;
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.recipe-card .recipe-image,
+.meal-card .meal-image {
+    width: 60px;
+    height: 60px;
+    background: #e67e22;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: white;
+}
+.recipe-card .recipe-info,
+.meal-card .meal-info {
+    flex: 1;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.actions {
+    display: flex;
+    gap: 12px;
+}
+.icon-btn {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.icon-btn:hover { color: #d35400; }
+
+/* Табы для рецептов */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #777;
+    cursor: pointer;
+}
+.tab-btn.active {
+    color: #d35400;
+    border-bottom: 3px solid #d35400;
+}
+
+/* Блоки меню (завтрак/обед/ужин) */
+.meal-block {
+    margin-bottom: 25px;
+}
+.meal-block h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.meal-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+.meal-items li {
+    background: white;
+    margin: 6px 0;
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.remove-item {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #999;
+}
+.add-meal-btn {
+    background: #d35400;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Корзина */
+.cart-category {
+    margin-bottom: 20px;
+}
+.cart-items {
+    list-style: none;
+    padding: 0;
+}
+.cart-items li {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+}
+.cart-items input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+#clear-cart {
+    background: #ccc;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Форма обратной связи */
+.contact-form {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+button[type="submit"] {
+    background: #d35400;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.success-msg {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 15px;
+    text-align: center;
+}
+.hidden {
+    display: none;
+}
+
+/* Кнопка наверх */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: #d35400;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+/* Модальное окно выбора рецепта (новое) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+.close-modal {
+    font-size: 28px;
+    cursor: pointer;
+}
+.modal-recipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.modal-recipe-item {
+    background: #fdf0e6;
+    padding: 12px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.modal-recipe-item:hover {
+    background: #f5e0d0;
+}
+.modal-recipe-name {
+    font-weight: 600;
+}
+.modal-recipe-icon {
+    font-size: 24px;
+}
+
+/* Адаптивность (ваши медиазапросы) */
+@media (max-width: 600px) {
+    .top-nav {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px;
+    }
+    .top-nav .logo { font-size: 1.5em; margin: 5px 0; }
+    .nav-item { font-size: 24px; padding: 5px 10px; }
+    .recipe-card, .meal-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .recipe-card .recipe-image, .meal-card .meal-image {
+        margin-bottom: 10px;
+    }
+    .recipe-card .recipe-info, .meal-card .meal-info {
+        margin: 0 0 10px 0;
+    }
+    .actions {
+        align-self: flex-end;
+    }
+    #scrollTopBtn {
+        bottom: 70px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+    }
+    .modal-content {
+        width: 95%;
+    }
+}
